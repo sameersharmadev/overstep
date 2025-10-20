@@ -26,9 +26,7 @@ export class MainMenu extends Scene {
     // Re-calculate positions whenever the game canvas is resized (e.g. orientation change).
     this.scale.on('resize', () => this.refreshLayout());
 
-    this.input.once('pointerdown', () => {
-      this.scene.start('Game');
-    });
+    // Remove the old single click handler and add menu buttons
   }
 
   /**
@@ -53,13 +51,13 @@ export class MainMenu extends Scene {
     if (!this.logo) {
       this.logo = this.add.image(0, 0, 'logo');
     }
-    this.logo!.setPosition(width / 2, height * 0.38).setScale(scaleFactor);
+    this.logo!.setPosition(width / 2, height * 0.25).setScale(scaleFactor);
 
     // Title text – create once, then scale on resize
     const baseFontSize = 38;
     if (!this.title) {
       this.title = this.add
-        .text(0, 0, 'Main Menu', {
+        .text(0, 0, 'Community Mountain Climber', {
           fontFamily: 'Arial Black',
           fontSize: `${baseFontSize}px`,
           color: '#ffffff',
@@ -69,7 +67,57 @@ export class MainMenu extends Scene {
         })
         .setOrigin(0.5);
     }
-    this.title!.setPosition(width / 2, height * 0.6);
+    this.title!.setPosition(width / 2, height * 0.45);
     this.title!.setScale(scaleFactor);
+
+    // Create menu buttons
+    this.createMenuButtons(width, height, scaleFactor);
+  }
+
+  private createMenuButtons(width: number, height: number, scaleFactor: number) {
+    // Clear any existing buttons
+    this.children.list
+      .filter(child => child.getData && child.getData('isMenuButton'))
+      .forEach(button => button.destroy());
+
+    // Mountain Climbing Game button
+    const climbButton = this.add
+      .text(width / 2, height * 0.6, 'Community Mountain Climb', {
+        fontFamily: 'Arial Black',
+        fontSize: '28px',
+        color: '#00ff00',
+        backgroundColor: '#444444',
+        padding: { x: 20, y: 10 },
+      })
+      .setOrigin(0.5)
+      .setScale(scaleFactor)
+      .setInteractive({ useHandCursor: true })
+      .setData('isMenuButton', true)
+      .on('pointerover', () => climbButton.setStyle({ backgroundColor: '#555555' }))
+      .on('pointerout', () => climbButton.setStyle({ backgroundColor: '#444444' }))
+      .on('pointerdown', () => {
+        console.log('Starting Community Climb game');
+        this.scene.start('CommunityClimb');
+      });
+
+    // Original counter game button
+    const counterButton = this.add
+      .text(width / 2, height * 0.75, 'Counter Demo', {
+        fontFamily: 'Arial Black',
+        fontSize: '28px',
+        color: '#ffaa00',
+        backgroundColor: '#444444',
+        padding: { x: 20, y: 10 },
+      })
+      .setOrigin(0.5)
+      .setScale(scaleFactor)
+      .setInteractive({ useHandCursor: true })
+      .setData('isMenuButton', true)
+      .on('pointerover', () => counterButton.setStyle({ backgroundColor: '#555555' }))
+      .on('pointerout', () => counterButton.setStyle({ backgroundColor: '#444444' }))
+      .on('pointerdown', () => {
+        console.log('Starting Counter game');
+        this.scene.start('Game');
+      });
   }
 }

@@ -2,6 +2,7 @@ import { Boot } from './scenes/Boot';
 import { GameOver } from './scenes/GameOver';
 import { Game as MainGame } from './scenes/Game';
 import { MainMenu } from './scenes/MainMenu';
+import { CommunityClimb } from './scenes/CommunityClimb';
 import * as Phaser from 'phaser';
 import { AUTO, Game } from 'phaser';
 import { Preloader } from './scenes/Preloader';
@@ -20,7 +21,14 @@ const config: Phaser.Types.Core.GameConfig = {
     width: 1024,
     height: 768,
   },
-  scene: [Boot, Preloader, MainMenu, MainGame, GameOver],
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { x: 0, y: 0 }, // We'll handle gravity in server logic
+      debug: false, // Set to true for collision box debugging
+    },
+  },
+  scene: [Boot, Preloader, MainMenu, MainGame, GameOver, CommunityClimb],
 };
 
 const StartGame = (parent: string) => {
